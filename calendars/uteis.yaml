@@ -1,0 +1,8 @@
+name: uteis
+businessDays:
+    - Mon
+    - Tue
+    - Wed
+    - Thu
+    - Fri
+timezone: America/Sao_Paulo

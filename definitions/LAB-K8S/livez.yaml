@@ -1,0 +1,21 @@
+id: k8s-livez
+label: K8S-SELFCHECK-LIVEZ
+team: LAB-K8S
+jobType: HTTP
+# DNS interno do Kubernetes: <service>.<namespace>.svc.cluster.local
+# O Service escuta na 80 e encaminha pra 8080 do container.
+params:
+    method: GET
+    url: http://regente-server.regente.svc.cluster.local/livez
+    expectStatus: 200
+schedule:
+    enabled: true
+    frequency: daily
+    description: Liveness do proprio server, visto de dentro do cluster
+retries: 2
+timeout: 30
+actions:
+    - "on": result
+      status: NOTOK
+      do: notify
+      severity: critical
